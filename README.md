@@ -2,7 +2,7 @@
 
 **A single-EDF, tailless, 3D-printed drone built to beat the battery-EDF speed record.**
 
-Hermes is my self-built fixed-wing drone: a blended-wing / ogee planform with elevons and one electric ducted fan. It's an individual project under the Talaria name.
+Hermes is my self-built fixed-wing drone: a blended-wing / ogee planform with elevons and one electric ducted fan. 
 
 - **Goal:** beat the Guinness World Record for the fastest ducted-fan, battery-powered RC model aircraft (492.4 km/h).
 - **Target:** 519 km/h (144 m/s, about Mach 0.42).
@@ -16,7 +16,7 @@ Hermes is my self-built fixed-wing drone: a blended-wing / ogee planform with el
 
 Until then, Hermes lived in folders on my computer: Fusion 360 models, XFLR5 analyses, my design spreadsheet, photos, videos and notes. In December 2026 I transferred all of it here (design data, photos, files and progress records) so it's easier to access, review and share in one place.
 
-Because everything was uploaded at once, the commit dates on GitHub say December 2026, not when each piece of work was actually done. Git records when a file was *added to the repo*, not when it was made. I haven't altered any commit dates. The real history is in the [timeline](#timeline) below and in the [engineering log](log/).
+Because everything was uploaded at once, the commit dates on GitHub say December 2026, not when each piece of work was actually done. 
 
 A few things are left out on purpose:
 - Secrets and private documents (funding, admin, sponsor lists).
