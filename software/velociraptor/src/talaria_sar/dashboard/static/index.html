@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talaria SAR</title>
+<!-- Leaflet: the open-source map library (BSD-2). The map tiles come from OpenStreetMap,
+     so the laptop needs internet for the background map; everything else is served locally. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  :root {
+    --bg: #f4f6f8; --panel: #ffffff; --ink: #1f2933; --muted: #5f6b7a; --line: #d9dee4;
+    --alert: #c62828; --alert-bg: #fdecea; --ok: #2e7d32; --ok-bg: #e8f5e9;
+    --warn: #b26a00; --warn-bg: #fff4e0; --accent: #1565c0; --truth: #7b1fa2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161b; --panel: #1b2128; --ink: #e6eaef; --muted: #9aa5b1; --line: #2c343d;
+      --alert: #ef5350; --alert-bg: #3a1c1c; --ok: #66bb6a; --ok-bg: #1d2e1f;
+      --warn: #ffb74d; --warn-bg: #33291a; --accent: #64b5f6; --truth: #ce93d8;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .app { display: grid; grid-template-columns: 380px 1fr; height: 100vh; }
+  aside { overflow-y: auto; border-right: 1px solid var(--line); background: var(--panel);
+    padding: 12px 14px 24px; }
+  #map { height: 100%; }
+  h1 { font-size: 17px; margin: 0 0 2px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+    margin: 18px 0 6px; }
+  .sub { color: var(--muted); font-size: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+  .chip b { font-weight: 600; }
+  .phase-searching { background: var(--ok-bg); border-color: var(--ok); }
+  .phase-orbit_wait { background: var(--alert-bg); border-color: var(--alert); color: var(--alert); }
+  .phase-orbit_hold { background: var(--ok-bg); border-color: var(--ok); }
+  .phase-returning { background: var(--warn-bg); border-color: var(--warn); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 13px; }
+  .grid2 span { color: var(--muted); }
+  .alert { border: 2px solid var(--alert); background: var(--alert-bg); border-radius: 8px;
+    padding: 10px 12px; margin-top: 14px; }
+  .alert.accepted { border-color: var(--ok); background: var(--ok-bg); }
+  .alert h3 { margin: 0 0 6px; font-size: 15px; color: var(--alert); }
+  .alert.accepted h3 { color: var(--ok); }
+  .alert img { width: 128px; height: 128px; object-fit: contain; float: right; margin-left: 10px;
+    border-radius: 4px; background: #000; image-rendering: auto; }
+  .coords { font: 600 15px ui-monospace, SFMono-Regular, Menlo, monospace; user-select: all; }
+  .buttons { display: flex; gap: 8px; margin-top: 10px; clear: both; flex-wrap: wrap; }
+  button { font: inherit; font-weight: 600; border-radius: 6px; padding: 8px 14px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+  button:disabled { opacity: .5; cursor: default; }
+  .accept { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .reject { background: var(--panel); border-color: var(--alert); color: var(--alert); }
+  .home { width: 100%; margin-top: 12px; border-color: var(--warn); color: var(--warn); }
+  .small { font-size: 12px; padding: 4px 8px; font-weight: 500; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .events { list-style: none; margin: 0; padding: 0; font-size: 12.5px; }
+  .events li { padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .events li.alert-level { color: var(--alert); font-weight: 600; }
+  .events li.warning { color: var(--warn); }
+  .events li.operator { color: var(--accent); }
+  .events time { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+  .dets { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+  .det { font-size: 10.5px; text-align: center; color: var(--muted); }
+  .det img { width: 64px; height: 64px; object-fit: contain; display: block; border-radius: 4px;
+    background: #000; border: 2px solid transparent; }
+  .det.confirmed img { border-color: var(--alert); }
+  .legend { background: var(--panel); color: var(--ink); padding: 8px 10px; border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.3); font-size: 12px; line-height: 1.5; }
+  .legend i { display: inline-block; width: 14px; height: 10px; margin-right: 6px; vertical-align: middle; }
+  .prob-overlay { image-rendering: pixelated; }
+  .drone-icon { font-size: 22px; line-height: 22px; text-align: center; color: var(--accent);
+    text-shadow: 0 0 3px #fff; }
+  .banner { padding: 6px 10px; border-radius: 6px; background: var(--warn-bg); color: var(--warn);
+    font-size: 12px; margin-top: 10px; display: none; }
+  @media (max-width: 760px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: auto 60vh; height: auto; }
+    aside { border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 16px; }
+    #map { height: 60vh; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1 id="title">Talaria SAR</h1>
+    <div class="sub">Operator dashboard · simulation</div>
+    <div class="chips">
+      <span class="chip" id="phase">connecting…</span>
+      <span class="chip">mode <b id="mode">–</b></span>
+      <span class="chip">battery <b id="battery">–</b></span>
+    </div>
+    <div class="banner" id="offline">No contact with the ground station. Retrying…</div>
+
+    <div id="alertBox"></div>
+
+    <h2>Drone</h2>
+    <div class="grid2">
+      <span>Position</span><div id="pos">–</div>
+      <span>Altitude</span><div id="alt">–</div>
+      <span>Speed</span><div id="speed">–</div>
+      <span>Flight time left</span><div id="endurance">–</div>
+      <span>Task</span><div id="task">–</div>
+      <span>Chance of success</span><div id="pos-task">–</div>
+      <span>Sim time (UTC)</span><div id="clock">–</div>
+    </div>
+    <button class="home" id="homeBtn" disabled>Return home now</button>
+    <div class="note">The drone only circles a confirmed person and waits. Accept, reject and
+      return home are your decisions. It flies home by itself only on low battery.</div>
+
+    <h2>Detections sent to the ground</h2>
+    <div class="dets" id="dets"><div class="note">None yet.</div></div>
+
+    <h2>Log</h2>
+    <ul class="events" id="events"></ul>
+  </aside>
+  <div id="map"></div>
+</div>
+
+<script>
+"use strict";
+const POLL_MS = 1000;
+const $ = (id) => document.getElementById(id);
+
+// ---- the map -------------------------------------------------------------------
+const map = L.map("map", { zoomControl: true }).setView([1.26, 104.12], 15);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19, attribution: "&copy; OpenStreetMap contributors",
+}).addTo(map);
+
+const layers = {
+  grid: null,
+  track: L.polyline([], { color: "#1565c0", weight: 2, opacity: 0.8 }).addTo(map),
+  task: L.polyline([], { color: "#1565c0", weight: 2, dashArray: "6 6", opacity: 0.9 }).addTo(map),
+  orbit: L.circle([0, 0], { radius: 1, color: "#c62828", weight: 2, fill: false }),
+  home: null,
+  drone: L.marker([0, 0], {
+    icon: L.divIcon({ className: "", html: '<div class="drone-icon" id="droneArrow">&#x27A4;</div>',
+      iconSize: [22, 22], iconAnchor: [11, 11] }),
+    zIndexOffset: 1000,
+  }),
+  dets: L.layerGroup().addTo(map),
+  alerts: L.layerGroup().addTo(map),
+  truth: L.circleMarker([0, 0], { radius: 9, color: "#7b1fa2", weight: 2, dashArray: "3 3", fill: false }),
+};
+layers.truth.bindTooltip("SIM TRUTH: where the simulated person really is. The search does not know this.");
+
+let gridVersion = -1, centred = false, legendAdded = false, lastVersion = -1, alertKey = "";
+
+function addLegend(legend) {
+  const box = L.control({ position: "bottomright" });
+  box.onAdd = () => {
+    const div = L.DomUtil.create("div", "legend");
+    div.innerHTML = "<b>Where the person probably is</b><br>" +
+      legend.map((b) => `<i style="background:${b.colour}"></i>${b.label}`).join("<br>") +
+      '<br><i style="border:2px dashed #7b1fa2;border-radius:50%;width:10px"></i>Sim truth';
+    return div;
+  };
+  box.addTo(map);
+  legendAdded = true;
+}
+
+// ---- helpers ------------------------------------------------------------------
+const fmtLatLon = (lat, lon) => `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+const fmtTime = (iso) => (iso ? iso.slice(11, 19) : "");
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const minutes = (s) => (s == null ? "–" : `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")} s`);
+
+async function decide(action, candidateId) {
+  const body = { timestamp_utc: new Date().toISOString(), action, candidate_id: candidateId || null };
+  const res = await fetch("/api/decision", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!res.ok) alert("The ground station did not accept that: " + (await res.text()));
+  poll();
+}
+
+function onAccept(id) { decide("accept", id); }
+function onReject(id) {
+  if (confirm("Reject this detection? The drone leaves it and goes back to searching.")) decide("reject", id);
+}
+$("homeBtn").onclick = () => {
+  if (confirm("Send the drone home now? It stops searching (or circling) and lands at the launch point.")) decide("return_home");
+};
+
+// ---- drawing ------------------------------------------------------------------
+function drawStatus(s, task) {
+  const phase = $("phase");
+  if (!s) return;
+  phase.textContent = s.phase.replace("_", " ");
+  phase.className = "chip phase-" + s.phase;
+  $("mode").textContent = s.flight_mode;
+  $("battery").textContent = s.battery_remaining_pct == null ? "–" : Math.round(s.battery_remaining_pct) + " %";
+  $("pos").textContent = fmtLatLon(s.lat_deg, s.lon_deg);
+  $("alt").textContent = s.alt_m.toFixed(1) + " m";
+  $("speed").textContent = Math.hypot(s.vel_north_mps, s.vel_east_mps).toFixed(1) + " m/s";
+  $("endurance").textContent = minutes(s.remaining_endurance_s);
+  $("clock").textContent = fmtTime(s.timestamp_utc);
+  $("task").textContent = task ? task.pattern.replace("_", " ") : "–";
+  $("pos-task").textContent = task && task.probability_of_success != null ? Math.round(task.probability_of_success * 100) + " %" : "–";
+  $("homeBtn").disabled = !["takeoff", "searching", "orbit_wait", "orbit_hold"].includes(s.phase);
+
+  const ll = [s.lat_deg, s.lon_deg];
+  layers.drone.setLatLng(ll);
+  if (!map.hasLayer(layers.drone)) layers.drone.addTo(map);
+  const arrow = $("droneArrow");
+  if (arrow) arrow.style.transform = `rotate(${s.yaw_deg - 90}deg)`; // the glyph points east
+  if (s.home_lat_deg != null && !layers.home) {
+    layers.home = L.marker([s.home_lat_deg, s.home_lon_deg], { title: "Launch point" })
+      .bindTooltip("Launch point (home)").addTo(map);
+  }
+  if (!centred) { map.setView(ll, 16); centred = true; }
+}
+
+function drawGrid(g) {
+  if (!g || !g.image || g.version === gridVersion) return;
+  gridVersion = g.version;
+  if (layers.grid) map.removeLayer(layers.grid);
+  layers.grid = L.imageOverlay(g.image, g.bounds, { opacity: 0.55, className: "prob-overlay", interactive: false }).addTo(map);
+  layers.grid.bringToBack();
+}
+
+function drawTask(task) {
+  if (!task) { layers.task.setLatLngs([]); map.removeLayer(layers.orbit); return; }
+  if (task.pattern === "orbit") {
+    layers.task.setLatLngs([]);
+    layers.orbit.setLatLng(task.waypoints[0]).setRadius(task.orbit_radius_m || 10);
+    layers.orbit.addTo(map);
+  } else {
+    map.removeLayer(layers.orbit);
+    layers.task.setLatLngs(task.waypoints);
+  }
+}
+
+function drawAlerts(alerts) {
+  layers.alerts.clearLayers();
+  for (const a of alerts) {
+    const colour = a.state === "rejected" ? "#757575" : a.state === "accepted" ? "#2e7d32" : "#c62828";
+    L.circleMarker([a.lat_deg, a.lon_deg], { radius: 7, color: colour, fillColor: colour, fillOpacity: 0.9, weight: 2 })
+      .bindTooltip(`${a.state.toUpperCase()} · ${fmtLatLon(a.lat_deg, a.lon_deg)}`).addTo(layers.alerts);
+  }
+  const live = alerts.find((a) => a.state === "awaiting") || alerts.find((a) => a.state === "accepted");
+  const box = $("alertBox");
+  if (!live) {
+    const left = alerts.filter((a) => a.state === "left" || a.state === "not_held").pop();
+    const html = left ? `<div class="alert"><h3>Confirmed person NOT held</h3>
+      <div class="coords">${fmtLatLon(left.lat_deg, left.lon_deg)}</div>
+      <div class="note">Last known position. The drone had to leave (battery or your command).</div></div>` : "";
+    if (alertKey !== "none:" + (left ? left.candidate_id : "")) { box.innerHTML = html; alertKey = "none:" + (left ? left.candidate_id : ""); }
+    document.title = $("title").textContent;
+    return;
+  }
+  const accepted = live.state === "accepted";
+  // Rebuild the panel (and its buttons) ONLY when the detection or its state changes.
+  // Rebuilding it every second would replace the buttons under the operator's
+  // mouse and could swallow a click.
+  const key = live.candidate_id + ":" + live.state;
+  if (key !== alertKey) {
+    alertKey = key;
+    box.innerHTML = `<div class="alert ${accepted ? "accepted" : ""}">
+      ${live.crop ? `<img src="${live.crop}" alt="What the camera saw">` : ""}
+      <h3>${accepted ? "ACCEPTED: holding over the person" : "PERSON CONFIRMED: your decision"}</h3>
+      <div class="coords" id="alertCoords" title="Click to select, then copy"></div>
+      <div class="note" id="alertNote"></div>
+      <div class="buttons">
+        ${accepted ? "" : `<button class="accept" id="acceptBtn">Accept: it is the person</button>`}
+        <button class="reject" id="rejectBtn">Reject: keep searching</button>
+        <button class="small" id="copyBtn">Copy GPS</button>
+      </div></div>`;
+    if (!accepted) $("acceptBtn").onclick = () => onAccept(live.candidate_id);
+    $("rejectBtn").onclick = () => onReject(live.candidate_id);
+  }
+  // These change while circling (the fix follows the drifting person): update in place.
+  const err = live.position_error_m == null ? "" : ` ± ${live.position_error_m.toFixed(0)} m`;
+  const gps = `${live.lat_deg.toFixed(6)}, ${live.lon_deg.toFixed(6)}`;
+  $("alertCoords").textContent = gps;
+  $("alertNote").innerHTML = `GPS (WGS-84)${err} · ground score ${live.ground_score.toFixed(2)} · ${live.fixes} sighting${live.fixes > 1 ? "s" : ""}<br>
+    Raised ${fmtTime(live.raised_utc)} UTC. The drone is circling and waiting.`;
+  $("copyBtn").onclick = () => navigator.clipboard && navigator.clipboard.writeText(gps);
+  document.title = accepted
+    ? "Holding over person · " + $("title").textContent
+    : (document.title.startsWith("⚠") ? "" : "⚠ ") + "PERSON CONFIRMED";
+}
+
+function drawDetections(dets) {
+  layers.dets.clearLayers();
+  for (const d of dets) {
+    if (d.status !== "rejected") continue;
+    L.circleMarker([d.lat_deg, d.lon_deg], { radius: 3, color: "#757575", weight: 1, fillOpacity: 0.6 })
+      .bindTooltip(`rejected by the ground model · ${d.ground_score.toFixed(2)}`).addTo(layers.dets);
+  }
+  $("dets").innerHTML = dets.length ? dets.slice(0, 24).map((d) =>
+    `<div class="det ${d.status}"><img src="${d.thumbnail}" alt="">${d.status === "confirmed" ? "CONFIRMED" : "rejected"} ${d.ground_score.toFixed(2)}</div>`).join("")
+    : '<div class="note">None yet.</div>';
+}
+
+function drawEvents(events) {
+  $("events").innerHTML = events.map((e) =>
+    `<li class="${e.level === "alert" ? "alert-level" : esc(e.level)}"><time>${fmtTime(e.utc)}</time>${esc(e.text)}</li>`).join("");
+}
+
+function drawTruth(t) {
+  if (!t) { map.removeLayer(layers.truth); return; }
+  layers.truth.setLatLng([t.lat_deg, t.lon_deg]);
+  if (!map.hasLayer(layers.truth)) layers.truth.addTo(map);
+}
+
+// ---- polling ------------------------------------------------------------------
+async function poll() {
+  try {
+    const res = await fetch(`/api/state?grid_version=${gridVersion}`, { cache: "no-store" });
+    const s = await res.json();
+    $("offline").style.display = "none";
+    if (!legendAdded) addLegend(s.legend);
+    $("title").textContent = s.title;
+    drawGrid(s.grid);
+    drawStatus(s.status, s.task);
+    drawTruth(s.sim_truth);
+    if (s.version !== lastVersion) {
+      lastVersion = s.version;
+      layers.track.setLatLngs(s.track);
+      drawTask(s.task);
+      drawAlerts(s.alerts);
+      drawDetections(s.detections);
+      drawEvents(s.events);
+    }
+  } catch (err) {
+    $("offline").style.display = "block";
+  }
+}
+poll();
+setInterval(poll, POLL_MS);
+</script>
+</body>
+</html>

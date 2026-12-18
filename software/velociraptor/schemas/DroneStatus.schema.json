@@ -1,0 +1,164 @@
+{
+  "$defs": {
+    "MissionPhase": {
+      "description": "What the drone is doing right now, in the search loop's own words.",
+      "enum": [
+        "idle",
+        "takeoff",
+        "searching",
+        "orbit_wait",
+        "orbit_hold",
+        "returning",
+        "landed"
+      ],
+      "title": "MissionPhase",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One telemetry report from the drone. Sent a few times per second.",
+  "properties": {
+    "schema_version": {
+      "default": "1.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "timestamp_utc": {
+      "format": "date-time",
+      "title": "Timestamp Utc",
+      "type": "string"
+    },
+    "lat_deg": {
+      "description": "WGS-84 latitude, degrees",
+      "maximum": 90.0,
+      "minimum": -90.0,
+      "title": "Lat Deg",
+      "type": "number"
+    },
+    "lon_deg": {
+      "description": "WGS-84 longitude, degrees",
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "Lon Deg",
+      "type": "number"
+    },
+    "alt_m": {
+      "description": "Height above the sea surface, metres (about 0 on the pad)",
+      "title": "Alt M",
+      "type": "number"
+    },
+    "yaw_deg": {
+      "description": "Heading: 0 = north, 90 = east",
+      "exclusiveMaximum": 360,
+      "minimum": 0,
+      "title": "Yaw Deg",
+      "type": "number"
+    },
+    "vel_north_mps": {
+      "default": 0.0,
+      "title": "Vel North Mps",
+      "type": "number"
+    },
+    "vel_east_mps": {
+      "default": 0.0,
+      "title": "Vel East Mps",
+      "type": "number"
+    },
+    "armed": {
+      "default": false,
+      "description": "True = motors are live",
+      "title": "Armed",
+      "type": "boolean"
+    },
+    "flight_mode": {
+      "default": "UNKNOWN",
+      "description": "Autopilot mode name, e.g. AUTO, RTL",
+      "title": "Flight Mode",
+      "type": "string"
+    },
+    "phase": {
+      "$ref": "#/$defs/MissionPhase",
+      "default": "idle"
+    },
+    "battery_remaining_pct": {
+      "anyOf": [
+        {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Battery Remaining Pct"
+    },
+    "remaining_endurance_s": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Flight time left before the reserve is touched, seconds",
+      "title": "Remaining Endurance S"
+    },
+    "home_lat_deg": {
+      "anyOf": [
+        {
+          "description": "WGS-84 latitude, degrees",
+          "maximum": 90.0,
+          "minimum": -90.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Home Lat Deg"
+    },
+    "home_lon_deg": {
+      "anyOf": [
+        {
+          "description": "WGS-84 longitude, degrees",
+          "maximum": 180.0,
+          "minimum": -180.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Home Lon Deg"
+    },
+    "task_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The SearchTask being flown, if any",
+      "title": "Task Id"
+    }
+  },
+  "required": [
+    "timestamp_utc",
+    "lat_deg",
+    "lon_deg",
+    "alt_m",
+    "yaw_deg"
+  ],
+  "title": "DroneStatus",
+  "type": "object"
+}

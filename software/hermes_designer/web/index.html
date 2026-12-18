@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes Designer</title>
+<link rel="stylesheet" href="css/style.css?v=19">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 24" width="34" height="20"><path d="M20 2 L38 17 L27 17 L24 22 L16 22 L13 17 L2 17 Z" fill="currentColor"/></svg>
+    <div><b>Hermes Designer</b><small>520 km/h EDF BWB — conceptual & preliminary design</small></div></div>
+  <div class="actions">
+    <span id="saved" class="muted"></span>
+    <button class="btn" data-act="acceptall" title="Fill every missing input that has a typical value">Accept suggestions</button>
+    <button class="btn" data-act="import">Open…</button>
+    <button class="btn" data-act="export" title="⌘S">Save as…</button>
+    <button class="btn" data-act="csv">Export CSV</button>
+    <button class="btn" data-act="svg" title="Export the first chart on this tab">Export chart</button>
+    <button class="btn ghost" data-act="reset">Reset</button>
+  </div>
+</header>
+<div id="banner"></div>
+<main>
+  <section id="left">
+    <div id="status"></div>
+    <div class="listbar">
+      <input id="search" type="search" placeholder="Search values, symbols, descriptions…">
+      <div id="filters"><button data-filter="all" class="on">All</button><button data-filter="inputs">Inputs</button><button data-filter="missing">Missing</button><button data-filter="issues">Issues</button></div>
+    </div>
+    <div id="varlist"></div>
+  </section>
+  <div id="split" title="Drag to resize · double-click to reset"></div>
+  <section id="right">
+    <nav id="tabs"></nav>
+    <div id="view"></div>
+    <aside id="info"></aside>
+  </section>
+</main>
+<div id="toast"></div>
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+<script src="js/tolerances.js?v=19"></script>
+<script src="js/units.js?v=19"></script>
+<script src="js/provenance.js?v=19"></script>
+<script src="js/validation.js?v=19"></script>
+<script src="js/edf.js?v=19"></script>
+<script src="js/battery.js?v=19"></script>
+<script src="js/propulsion.js?v=19"></script>
+<script src="js/aero.js?v=19"></script>
+<script src="js/planform.js?v=19"></script>
+<script src="js/airfoils.js?v=19"></script>
+<script src="js/calc/sections.js?v=19"></script>
+<script src="js/model.js?v=19"></script>
+<script src="js/solver.js?v=19"></script>
+<script src="js/packaging.js?v=19"></script>
+<script src="js/cg.js?v=19"></script>
+<script src="js/calc/flight.js?v=19"></script>
+<script src="js/calc/mission.js?v=19"></script>
+<script src="js/calc/structures.js?v=19"></script>
+<script src="js/defaults.js?v=19"></script>
+<script src="js/schema.js?v=19"></script>
+<script src="js/persistence.js?v=19"></script>
+<script src="js/calc/trim.js?v=19"></script>
+<script src="js/engine.js?v=19"></script>
+<script src="js/calc/constraint.js?v=19"></script>
+<script src="js/calc/polar.js?v=19"></script>
+<script src="js/calc/vn.js?v=19"></script>
+<script src="js/calc/sensitivity.js?v=19"></script>
+<script src="js/calc/importers.js?v=19"></script>
+<script src="js/calc/requirements.js?v=19"></script>
+<script src="js/calc/trade.js?v=19"></script>
+<script src="js/calc/uncertainty.js?v=19"></script>
+<script src="js/calc/variants.js?v=19"></script>
+<script src="js/calc/report.js?v=19"></script>
+<script src="js/charts.js?v=19"></script>
+<script src="js/views.js?v=19"></script>
+<script src="js/ui/mission_view.js?v=19"></script>
+<script src="js/ui/propulsion_view.js?v=19"></script>
+<script src="js/ui/layout_view.js?v=19"></script>
+<script src="js/ui/stability_view.js?v=19"></script>
+<script src="js/ui/geometry_view.js?v=19"></script>
+<script src="js/ui/structures_view.js?v=19"></script>
+<script src="js/ui/requirements_view.js?v=19"></script>
+<script src="js/ui/trade_view.js?v=19"></script>
+<script src="js/ui/report_view.js?v=19"></script>
+<script src="js/app.js?v=19"></script>
+</body>
+</html>

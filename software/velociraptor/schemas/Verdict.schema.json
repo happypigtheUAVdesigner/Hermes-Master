@@ -1,0 +1,58 @@
+{
+  "$defs": {
+    "VerdictStatus": {
+      "enum": [
+        "confirmed",
+        "rejected"
+      ],
+      "title": "VerdictStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The large ground model's decision about one ``Candidate``.",
+  "properties": {
+    "schema_version": {
+      "default": "1.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "candidate_id": {
+      "description": "Which Candidate this answers",
+      "minLength": 1,
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/VerdictStatus"
+    },
+    "ground_score": {
+      "description": "Confidence from 0 (no) to 1 (sure)",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Ground Score",
+      "type": "number"
+    },
+    "model_name": {
+      "description": "Name of the ground model",
+      "minLength": 1,
+      "title": "Model Name",
+      "type": "string"
+    },
+    "timestamp_utc": {
+      "description": "When the decision was made (UTC)",
+      "format": "date-time",
+      "title": "Timestamp Utc",
+      "type": "string"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "status",
+    "ground_score",
+    "model_name",
+    "timestamp_utc"
+  ],
+  "title": "Verdict",
+  "type": "object"
+}

@@ -1,0 +1,23 @@
+{
+ "ZP": 80.0,
+ "H_T": 110.0,
+ "FOOT": [
+  165.0,
+  220.0
+ ],
+ "cradle_bore": 136.0,
+ "cradle_wall": 8.0,
+ "band": 44.0,
+ "clamp_gap": 4.0,
+ "adapter_clear": 0.15,
+ "adapter_lip": 3.0,
+ "adapter_min_wall": 2.5,
+ "liner": 1.0,
+ "sleeve_clear": 0.2,
+ "sleeve_len": 14.0,
+ "sleeve_wall": 3.8,
+ "noz_len": 90.0,
+ "bear_od": 22.1,
+ "bear_w": 7.0,
+ "axle": 8.1
+}

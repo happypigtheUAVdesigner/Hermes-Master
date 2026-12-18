@@ -1,0 +1,27 @@
+Universal cradle bore Ø136: fan casing OD up to 128.7 mm, casing length >= 40 mm.  Thrust axis z = 190, lever H_T = 110.
+
+STAND PARTS (print once):
+  TS2-01_Base                  vol   361.7 cm3  bbox  182.0 x  220.0 x   12.0  valid=True  fits240=YES
+  TS2-02_Tower_L               vol    75.1 cm3  bbox   88.0 x   38.0 x   88.0  valid=True  fits240=YES
+  TS2-03_Tower_R               vol    75.1 cm3  bbox   88.0 x   38.0 x   88.0  valid=True  fits240=YES
+  TS2-04_Rocker_UniversalCradle vol   295.7 cm3  bbox   44.0 x  204.0 x  128.0  valid=True  fits240=YES
+  TS2-05_Cradle_Cap            vol   110.8 cm3  bbox   44.0 x  204.0 x   81.0  valid=True  fits240=YES
+  TS2-06_Lever_Arm             vol   259.6 cm3  bbox  215.0 x   86.0 x   40.0  valid=True  fits240=YES
+  TS2-11_Scale_Tray            vol   206.9 cm3  bbox  230.0 x  230.0 x   20.0  valid=True  fits240=YES
+  TS2-13_Pulley_Post           vol   117.8 cm3  bbox   54.0 x   80.0 x  182.0  valid=True  fits240=YES
+  TS2-14_Pulley_Wheel          vol    11.3 cm3  bbox   46.0 x    9.0 x   46.0  valid=True  fits240=YES
+
+FAN SET DS51-DIA-HST: OD 101 ID 93 L 85 nozzles [75, 68, 61] tabs=True
+  A1_Adapter_Lower             vol   154.0 cm3  bbox   50.4 x  143.5 x   67.9  valid=True  fits240=YES
+  A2_Adapter_Upper             vol   152.9 cm3  bbox   50.4 x  143.5 x   67.9  valid=True  fits240=YES
+  B_Bellmouth                  vol    82.4 cm3  bbox   47.5 x  136.7 x  136.7  valid=True  fits240=YES
+  N_Nozzle_D75                 vol    93.4 cm3  bbox  104.0 x  109.0 x  109.0  valid=True  fits240=YES
+  N_Nozzle_D68                 vol    90.6 cm3  bbox  104.0 x  109.0 x  109.0  valid=True  fits240=YES
+  N_Nozzle_D61                 vol    87.9 cm3  bbox  104.0 x  109.0 x  109.0  valid=True  fits240=YES
+  C_Cal_Plug                   vol    36.2 cm3  bbox   42.0 x  109.0 x  109.0  valid=True  fits240=YES
+  interference with the stand (installed):
+  pairs with overlap: 0
+  interference, calibration set-up:
+  pairs with overlap: 0
+  bellmouth bottom z 121.6 (arm top z 95) -> gap 26.6 mm
+  rocking mass ~1368 g; scale preload 203 g (foot x1.5) / 152 g (foot x2.0) -> tare it out

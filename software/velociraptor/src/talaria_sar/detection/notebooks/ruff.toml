@@ -1,0 +1,5 @@
+# The notebook in this folder is GENERATED (see ../build_notebook.py) and a test checks it
+# byte-for-byte against the generator, so the linter/formatter must leave it alone.
+# Its cells are compiled, and run end to end, by tests/detection/test_detection_notebook.py.
+extend = "../../../../pyproject.toml"
+extend-exclude = ["*.ipynb"]

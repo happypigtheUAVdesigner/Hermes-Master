@@ -1,0 +1,19 @@
+# Talaria SAR: parameter overrides for the ArduCopter simulator (SITL).
+# Loaded on top of ArduPilot's own Tools/autotest/default_params/copter.parm.
+# Format: NAME <space> VALUE. Lines starting with # are comments.
+#
+# These suit the SIMULATED quadcopter only. A real airframe needs its own
+# tuning and its own failsafe settings.
+
+# Cruise speed limit for waypoints, in cm/s (10 m/s, the planner's search speed).
+WPNAV_SPEED     1000
+# In AUTO, point the nose at the next waypoint. The camera's wide side is then
+# across the track, which is what the planner's strip width assumes.
+WP_YAW_BEHAVIOR 1
+# Return home at the height the drone is already at (never below 15 m), then land.
+RTL_ALT         1500
+# Battery size the autopilot uses to work out "percent remaining", in mAh.
+# ASSUMPTION: the simulated quad was measured drawing about 24 A on average
+# (take-off, 10 m/s cruise, orbit), so 8000 mAh matches the 20-minute endurance
+# the planner assumes. Replace with the real pack's capacity on a real drone.
+BATT_CAPACITY   8000

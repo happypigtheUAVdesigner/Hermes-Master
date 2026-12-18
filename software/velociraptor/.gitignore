@@ -1,0 +1,17 @@
+# Virtual environment. The real folder is .venv.nosync so iCloud does not sync it;
+# .venv is just a shortcut (symlink) pointing at it.
+.venv
+.venv.nosync/
+
+# Demo output (frames, maps). ".nosync" keeps it out of iCloud too.
+out.nosync/
+
+# Python leftovers
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# macOS
+.DS_Store

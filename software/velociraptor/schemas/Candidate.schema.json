@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "PixelBox": {
+      "additionalProperties": false,
+      "description": "A rectangle in an image, in pixels. (x_min, y_min) is the top-left corner.",
+      "properties": {
+        "x_min": {
+          "minimum": 0,
+          "title": "X Min",
+          "type": "number"
+        },
+        "y_min": {
+          "minimum": 0,
+          "title": "Y Min",
+          "type": "number"
+        },
+        "x_max": {
+          "minimum": 0,
+          "title": "X Max",
+          "type": "number"
+        },
+        "y_max": {
+          "minimum": 0,
+          "title": "Y Max",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x_min",
+        "y_min",
+        "x_max",
+        "y_max"
+      ],
+      "title": "PixelBox",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A possible person flagged by the small onboard detector.\n\nThis is what goes over the radio to the ground station, so it is kept small:\na tight crop for the big model and a tiny thumbnail for the operator's screen.",
+  "properties": {
+    "schema_version": {
+      "default": "1.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "candidate_id": {
+      "minLength": 1,
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "frame_id": {
+      "description": "The FramePacket this came from",
+      "minLength": 1,
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "timestamp_utc": {
+      "description": "Time of the source frame (UTC)",
+      "format": "date-time",
+      "title": "Timestamp Utc",
+      "type": "string"
+    },
+    "crop_jpeg": {
+      "description": "Image crop around the detection, JPEG",
+      "format": "base64url",
+      "title": "Crop Jpeg",
+      "type": "string"
+    },
+    "thumbnail_jpeg": {
+      "description": "Small preview of the crop, JPEG",
+      "format": "base64url",
+      "title": "Thumbnail Jpeg",
+      "type": "string"
+    },
+    "onboard_score": {
+      "description": "Confidence from 0 (no) to 1 (sure)",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Onboard Score",
+      "type": "number"
+    },
+    "onboard_model": {
+      "default": "unknown",
+      "description": "Name of the onboard model",
+      "title": "Onboard Model",
+      "type": "string"
+    },
+    "pixel_box": {
+      "$ref": "#/$defs/PixelBox",
+      "description": "Where the detection is in the full frame"
+    },
+    "est_lat_deg": {
+      "description": "WGS-84 latitude, degrees",
+      "maximum": 90.0,
+      "minimum": -90.0,
+      "title": "Est Lat Deg",
+      "type": "number"
+    },
+    "est_lon_deg": {
+      "description": "WGS-84 longitude, degrees",
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "Est Lon Deg",
+      "type": "number"
+    },
+    "est_position_error_m": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Rough 1-sigma error of the estimated position, metres (None = unknown)",
+      "title": "Est Position Error M"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "frame_id",
+    "timestamp_utc",
+    "crop_jpeg",
+    "thumbnail_jpeg",
+    "onboard_score",
+    "pixel_box",
+    "est_lat_deg",
+    "est_lon_deg"
+  ],
+  "title": "Candidate",
+  "type": "object"
+}

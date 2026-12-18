@@ -1,0 +1,16 @@
+[
+ {
+  "name": "DS51-DIA-HST",
+  "od": 101,
+  "id": 93,
+  "len": 85,
+  "noz": [
+   75,
+   68,
+   61
+  ],
+  "tabs": true,
+  "mass": 400,
+  "note": "Schubeler DS-51-DIA HST. ID and tab position assumed - verify."
+ }
+]

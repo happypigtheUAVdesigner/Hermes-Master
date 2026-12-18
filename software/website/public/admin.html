@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Talaria Developer</title>
+<meta name="theme-color" content="#050607">
+<link rel="icon" type="image/png" href="/assets/logo_mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+<script src="/js/admin.js" defer></script>
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form class="login-card">
+    <img src="/assets/logo_talaria_white.png" alt="Talaria">
+    <div class="kick">DEVELOPER ACCESS</div>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label>
+    <button class="btn solid" type="submit">SIGN IN →</button>
+    <div class="msg" role="alert"></div>
+    <a class="back" href="/">← Back to the public site</a>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <header class="bar">
+    <a href="/" target="_blank" rel="noopener" class="brand"><img src="/assets/logo_talaria_white.png" alt="Talaria"><span>DEVELOPER</span></a>
+    <span class="status" id="status"></span>
+    <div class="bar-actions">
+      <button class="btn" id="previewBtn" title="Show a live preview beside the editor">PREVIEW</button>
+      <a class="btn" href="/" target="_blank" rel="noopener">VIEW SITE ↗</a>
+      <button class="btn" id="discardBtn" disabled>DISCARD</button>
+      <button class="btn solid" id="publishBtn" disabled title="Ctrl/⌘ + S">PUBLISH</button>
+      <button class="btn ghost" id="logoutBtn">SIGN OUT</button>
+    </div>
+  </header>
+  <div class="body">
+    <nav class="side" id="side"></nav>
+    <main class="main" id="main"></main>
+    <aside class="preview" id="preview" hidden><iframe title="Live preview" id="previewFrame"></iframe></aside>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>

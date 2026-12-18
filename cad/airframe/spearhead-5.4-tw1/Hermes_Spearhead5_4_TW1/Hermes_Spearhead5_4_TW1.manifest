@@ -1,0 +1,10 @@
+{
+ "autodeskProduct": "Fusion",
+ "type": "script",
+ "author": "Jayden (Talaria)",
+ "description": {
+  "": "Hermes Spearhead 5.4 removable outer panels + TW1 low-stall test wing"
+ },
+ "supportedOS": "windows|mac",
+ "editEnabled": true
+}

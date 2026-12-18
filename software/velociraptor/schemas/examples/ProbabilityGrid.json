@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.1",
+  "timestamp_utc": "2026-01-01T02:00:00Z",
+  "bounds": {
+    "south_deg": 1.25,
+    "west_deg": 104.11,
+    "north_deg": 1.2527,
+    "east_deg": 104.1127
+  },
+  "cell_size_m": 100.0,
+  "probabilities": [
+    [
+      0.05,
+      0.1,
+      0.05
+    ],
+    [
+      0.1,
+      0.3,
+      0.1
+    ],
+    [
+      0.05,
+      0.1,
+      0.05
+    ]
+  ],
+  "prob_outside": 0.1
+}

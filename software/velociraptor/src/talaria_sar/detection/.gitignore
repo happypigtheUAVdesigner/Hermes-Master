@@ -1,0 +1,9 @@
+# Trained weights and exported models are large: keep them out of git.
+# (The folder name ends in .nosync so iCloud does not upload them either.)
+weights.nosync/
+# Ultralytics training/export leftovers
+runs/
+*.pt
+*.onnx
+*.engine
+*.hef

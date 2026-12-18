@@ -1,0 +1,52 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "target": "es2022",
+    "module": "commonjs",
+    "lib": [
+      "es2022",
+      "dom"
+    ],
+    "types": [],
+    "skipLibCheck": true
+  },
+  "files": [
+    "web/js/types.d.ts",
+    "web/js/tolerances.js",
+    "web/js/units.js",
+    "web/js/provenance.js",
+    "web/js/validation.js",
+    "web/js/edf.js",
+    "web/js/battery.js",
+    "web/js/propulsion.js",
+    "web/js/aero.js",
+    "web/js/planform.js",
+    "web/js/airfoils.js",
+    "web/js/calc/sections.js",
+    "web/js/model.js",
+    "web/js/solver.js",
+    "web/js/packaging.js",
+    "web/js/cg.js",
+    "web/js/calc/flight.js",
+    "web/js/calc/mission.js",
+    "web/js/calc/structures.js",
+    "web/js/defaults.js",
+    "web/js/schema.js",
+    "web/js/persistence.js",
+    "web/js/calc/trim.js",
+    "web/js/engine.js",
+    "web/js/calc/constraint.js",
+    "web/js/calc/polar.js",
+    "web/js/calc/vn.js",
+    "web/js/calc/sensitivity.js",
+    "web/js/calc/importers.js",
+    "web/js/calc/requirements.js",
+    "web/js/calc/trade.js",
+    "web/js/calc/uncertainty.js",
+    "web/js/calc/variants.js",
+    "web/js/calc/report.js"
+  ]
+}

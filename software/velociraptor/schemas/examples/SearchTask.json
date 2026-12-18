@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.1",
+  "task_id": "task-0001",
+  "created_utc": "2026-01-01T02:00:00Z",
+  "pattern": "parallel_track",
+  "waypoints": [
+    {
+      "lat_deg": 1.25,
+      "lon_deg": 104.11,
+      "alt_m": 40.0
+    },
+    {
+      "lat_deg": 1.25,
+      "lon_deg": 104.1136,
+      "alt_m": 40.0
+    },
+    {
+      "lat_deg": 1.2504,
+      "lon_deg": 104.1136,
+      "alt_m": 40.0
+    },
+    {
+      "lat_deg": 1.2504,
+      "lon_deg": 104.11,
+      "alt_m": 40.0
+    }
+  ],
+  "altitude_m": 40.0,
+  "speed_mps": 10.0,
+  "sweep_width_m": 37.0,
+  "track_spacing_m": 45.0,
+  "expected_duration_s": 95.0,
+  "probability_of_success": 0.12,
+  "orbit_radius_m": null
+}

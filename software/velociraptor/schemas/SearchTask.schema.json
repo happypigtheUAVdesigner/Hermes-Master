@@ -1,0 +1,167 @@
+{
+  "$defs": {
+    "SearchPattern": {
+      "description": "Search patterns, named as in the IAMSAR manual, plus ORBIT.\n\nORBIT is not a search: it is the \"hold over the person and wait for a human\ndecision\" behaviour used after a confirmed detection.",
+      "enum": [
+        "parallel_track",
+        "creeping_line",
+        "expanding_square",
+        "sector",
+        "orbit"
+      ],
+      "title": "SearchPattern",
+      "type": "string"
+    },
+    "Waypoint": {
+      "additionalProperties": false,
+      "description": "One point the drone should fly to.",
+      "properties": {
+        "lat_deg": {
+          "description": "WGS-84 latitude, degrees",
+          "maximum": 90.0,
+          "minimum": -90.0,
+          "title": "Lat Deg",
+          "type": "number"
+        },
+        "lon_deg": {
+          "description": "WGS-84 longitude, degrees",
+          "maximum": 180.0,
+          "minimum": -180.0,
+          "title": "Lon Deg",
+          "type": "number"
+        },
+        "alt_m": {
+          "description": "Height above the sea surface, metres",
+          "exclusiveMinimum": 0,
+          "title": "Alt M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lat_deg",
+        "lon_deg",
+        "alt_m"
+      ],
+      "title": "Waypoint",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One job for the drone: fly these waypoints in this pattern.",
+  "properties": {
+    "schema_version": {
+      "default": "1.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "created_utc": {
+      "format": "date-time",
+      "title": "Created Utc",
+      "type": "string"
+    },
+    "pattern": {
+      "$ref": "#/$defs/SearchPattern"
+    },
+    "waypoints": {
+      "description": "Flown in order",
+      "items": {
+        "$ref": "#/$defs/Waypoint"
+      },
+      "minItems": 1,
+      "title": "Waypoints",
+      "type": "array"
+    },
+    "altitude_m": {
+      "description": "Planned height above the sea, metres",
+      "exclusiveMinimum": 0,
+      "title": "Altitude M",
+      "type": "number"
+    },
+    "speed_mps": {
+      "description": "Planned ground speed, metres per second",
+      "exclusiveMinimum": 0,
+      "title": "Speed Mps",
+      "type": "number"
+    },
+    "sweep_width_m": {
+      "description": "Width of sea effectively searched in one pass. In 1.0 this also had to stand in for the distance between legs; since 1.1 that is track_spacing_m",
+      "exclusiveMinimum": 0,
+      "title": "Sweep Width M",
+      "type": "number"
+    },
+    "track_spacing_m": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Distance between neighbouring legs, metres (None = same as sweep_width_m)",
+      "title": "Track Spacing M"
+    },
+    "expected_duration_s": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "How long the planner expects the task to take, seconds",
+      "title": "Expected Duration S"
+    },
+    "probability_of_success": {
+      "anyOf": [
+        {
+          "description": "Confidence from 0 (no) to 1 (sure)",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Planner's estimate of the chance this task finds the person",
+      "title": "Probability Of Success"
+    },
+    "orbit_radius_m": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Circle radius for an ORBIT task, metres",
+      "title": "Orbit Radius M"
+    }
+  },
+  "required": [
+    "task_id",
+    "created_utc",
+    "pattern",
+    "waypoints",
+    "altitude_m",
+    "speed_mps",
+    "sweep_width_m"
+  ],
+  "title": "SearchTask",
+  "type": "object"
+}

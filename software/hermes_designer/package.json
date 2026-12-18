@@ -1,0 +1,15 @@
+{
+  "name": "hermes-designer",
+  "private": true,
+  "description": "Conceptual/preliminary design environment for the Hermes EDF BWB UAV (no-build browser app + macOS shell)",
+  "scripts": {
+    "format": "node scripts/format.js --write",
+    "format:check": "node scripts/format.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test tests/",
+    "verify": "npm run format:check && npm run typecheck && npm test && cd .. && python3 -m unittest discover tests"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

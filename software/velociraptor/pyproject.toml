@@ -1,0 +1,83 @@
+# Project definition for talaria-sar.
+# `uv sync` reads this file, creates the virtual environment and installs everything.
+
+[project]
+name = "talaria-sar"
+version = "0.1.0"
+description = "Maritime search-and-rescue drone software (simulation first): detection, two-tier pipeline, drift map, search planner, flight integration."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",     # arrays and image maths
+    "pillow>=10.0",    # reading/writing/pasting images
+    "pydantic>=2.7",   # data types with validation + JSON Schema
+    "pymap3d>=3.0",    # lat/lon <-> local metres conversions
+    "folium>=0.17",    # Leaflet maps written from Python
+
+    # Phase 1 (detection). Ultralytics is AGPL-3.0.
+    "ultralytics>=8.4.200",  # YOLO26: training, inference, export
+    "sahi>=0.14.0",          # tiled inference for tiny objects
+    "onnx>=1.20",            # writing/checking ONNX files
+    "onnxruntime>=1.24",     # running ONNX files on the Mac CPU
+    "onnxslim>=0.1.71",      # simplifies exported ONNX graphs
+
+    # Phase 2 (drone-to-ground pipeline)
+    "pyzmq>=26.0",           # sockets that carry Candidates and Verdicts
+
+    # Phase 3 (drift + probability map). OpenDrift is GPL-2.
+    "opendrift>=1.14",       # the Leeway drift model
+    "xarray>=2024.1",        # forecast files and OpenDrift results
+    "netCDF4>=1.6",          # the file format forecasts come in
+
+    # Phase 4 (search planner)
+    "matplotlib>=3.8",       # before/after probability figures
+    "pymavlink>=2.4.40",     # MAVLink: mission files and talking to the autopilot
+    "scipy>=1.11",           # smoothing the grid, finding probability blobs
+
+    # Phase 5 (integration + operator dashboard)
+    "fastapi>=0.115",        # the dashboard's web server
+    "uvicorn>=0.30",         # runs the web server
+]
+
+# Commands you can run with `uv run <name>`.
+[project.scripts]
+sar-demo = "talaria_sar.demo:main"
+sar-schemas = "talaria_sar.datatypes.export:main"
+sar-detection-demo = "talaria_sar.detection.demo:main"
+sar-pipeline-demo = "talaria_sar.pipeline.demo:main"
+sar-drift-demo = "talaria_sar.drift.demo:main"
+sar-plan = "talaria_sar.planner.demo:main"
+sar-full-demo = "talaria_sar.integration.demo:main"
+
+# Tools only needed while developing (not when flying).
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "jsonschema>=4.20",  # used in tests to check examples against the schemas
+    "httpx>=0.27",       # used by FastAPI's test client (dashboard tests)
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/talaria_sar"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+# A loose copy of the generated training notebook sometimes sits in the repo
+# root (for uploading to Colab/Kaggle). It is generated code: not linted.
+extend-exclude = ["train_detectors.ipynb"]
+
+[tool.ruff.lint]
+# E/W = style, F = real bugs (unused names etc.), I = import order,
+# B = common bug patterns, UP = modern Python syntax.
+select = ["E", "W", "F", "I", "B", "UP"]

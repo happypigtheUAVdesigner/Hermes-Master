@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Plane_Polar>
+<Plane_Polar version="1.0">
+    <Units>
+        <length_unit_to_meter>1</length_unit_to_meter>
+        <area_unit_to_m2>1</area_unit_to_m2>
+        <mass_unit_to_kg>1</mass_unit_to_kg>
+        <speed_unit_to_ms>1</speed_unit_to_ms>
+        <inertia_unit_to_kgm2>1</inertia_unit_to_kgm2>
+    </Units>
+    <Polar>
+        <Polar_Name>T1_30ms_VLM1-horseshoe_viscous</Polar_Name>
+        <Plane_Name>Hermes Spearhead 5.0</Plane_Name>
+        <Type>FIXEDSPEEDPOLAR</Type>
+        <Method>VLMMETHOD</Method>
+        <Ignore_Body_Panels>true</Ignore_Body_Panels>
+        <Use_VLM1>true</Use_VLM1>
+        <Viscous_Analysis>true</Viscous_Analysis>
+        <Thin_Surfaces>true</Thin_Surfaces>
+        <Tilted_Analysis>false</Tilted_Analysis>
+        <Ground_Effect>false</Ground_Effect>
+        <Ground_Height>0.00000</Ground_Height>
+        <Viscosity>1.5e-05</Viscosity>
+        <Density>1.22500</Density>
+        <Fixed_Velocity>30.00000</Fixed_Velocity>
+        <Fixed_AOA>0.00000</Fixed_AOA>
+        <Fixed_Bank_Angle>0.00000</Fixed_Bank_Angle>
+        <Fixed_SideSlip>0.00000</Fixed_SideSlip>
+        <Reference_Dimensions>PLANFORMREFDIM</Reference_Dimensions>
+        <Reference_Area>0.136764</Reference_Area>
+        <Reference_Span_Length>0.499800</Reference_Span_Length>
+        <Reference_Chord_Length>0.335642</Reference_Chord_Length>
+        <ExtraDrag>
+            <ExtraDragCoef_1>0.005544</ExtraDragCoef_1>
+            <ExtraDragArea_1>0.2134148</ExtraDragArea_1>
+            <ExtraDragCoef_2>-0.004500</ExtraDragCoef_2>
+            <ExtraDragArea_2>0.0575078</ExtraDragArea_2>
+            <ExtraDragCoef_3>1.000000</ExtraDragCoef_3>
+            <ExtraDragArea_3>0.0001866</ExtraDragArea_3>
+            <ExtraDragCoef_4>1.000000</ExtraDragCoef_4>
+            <ExtraDragArea_4>0.0000102</ExtraDragArea_4>
+        </ExtraDrag>
+        <Use_Plane_Inertia>true</Use_Plane_Inertia>
+    </Polar>
+</Plane_Polar>

@@ -1,0 +1,22 @@
+# Every runtime dependency of talaria-sar.
+# Keep in step with [project.dependencies] in pyproject.toml (a test checks this).
+# Normal install is `uv sync`; this file is for tools that want a plain list.
+numpy>=1.26
+pillow>=10.0
+pydantic>=2.7
+pymap3d>=3.0
+folium>=0.17
+ultralytics>=8.4.200
+sahi>=0.14.0
+onnx>=1.20
+onnxruntime>=1.24
+onnxslim>=0.1.71
+pyzmq>=26.0
+opendrift>=1.14
+xarray>=2024.1
+netCDF4>=1.6
+matplotlib>=3.8
+pymavlink>=2.4.40
+scipy>=1.11
+fastapi>=0.115
+uvicorn>=0.30

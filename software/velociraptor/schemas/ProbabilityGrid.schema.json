@@ -1,0 +1,97 @@
+{
+  "$defs": {
+    "GeoBounds": {
+      "additionalProperties": false,
+      "description": "A lat/lon rectangle (edges run north-south and east-west).",
+      "properties": {
+        "south_deg": {
+          "description": "WGS-84 latitude, degrees",
+          "maximum": 90.0,
+          "minimum": -90.0,
+          "title": "South Deg",
+          "type": "number"
+        },
+        "west_deg": {
+          "description": "WGS-84 longitude, degrees",
+          "maximum": 180.0,
+          "minimum": -180.0,
+          "title": "West Deg",
+          "type": "number"
+        },
+        "north_deg": {
+          "description": "WGS-84 latitude, degrees",
+          "maximum": 90.0,
+          "minimum": -90.0,
+          "title": "North Deg",
+          "type": "number"
+        },
+        "east_deg": {
+          "description": "WGS-84 longitude, degrees",
+          "maximum": 180.0,
+          "minimum": -180.0,
+          "title": "East Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "south_deg",
+        "west_deg",
+        "north_deg",
+        "east_deg"
+      ],
+      "title": "GeoBounds",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Probability that the person is in each cell of a grid laid over the sea.\n\nLAYOUT: ``probabilities[row][col]``. Row 0 is the SOUTHERN edge and rows go\nnorth; column 0 is the WESTERN edge and columns go east. (So to draw it as a\npicture with north at the top you must flip it upside down.)\n\nAll cells plus ``prob_outside`` add up to 1. ``prob_outside`` is the chance\nthat the person has drifted out of the grid completely.",
+  "properties": {
+    "schema_version": {
+      "default": "1.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "timestamp_utc": {
+      "description": "The moment this map describes (UTC)",
+      "format": "date-time",
+      "title": "Timestamp Utc",
+      "type": "string"
+    },
+    "bounds": {
+      "$ref": "#/$defs/GeoBounds"
+    },
+    "cell_size_m": {
+      "description": "Side length of one square cell, metres",
+      "exclusiveMinimum": 0,
+      "title": "Cell Size M",
+      "type": "number"
+    },
+    "probabilities": {
+      "description": "2-D grid, row 0 = south, column 0 = west",
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "minItems": 1,
+      "title": "Probabilities",
+      "type": "array"
+    },
+    "prob_outside": {
+      "default": 0.0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Prob Outside",
+      "type": "number"
+    }
+  },
+  "required": [
+    "timestamp_utc",
+    "bounds",
+    "cell_size_m",
+    "probabilities"
+  ],
+  "title": "ProbabilityGrid",
+  "type": "object"
+}

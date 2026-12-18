@@ -1,0 +1,3 @@
+# phase-1: merged into pyproject.toml in Phase 5 (integration).
+# `uv sync` now installs everything; no separate `uv pip install` step is needed.
+-r base.txt

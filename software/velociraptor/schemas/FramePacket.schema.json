@@ -1,0 +1,188 @@
+{
+  "$defs": {
+    "CameraIntrinsics": {
+      "additionalProperties": false,
+      "description": "Pinhole camera model: how a direction in front of the lens maps to a pixel.\n\n``fx_px``/``fy_px`` are the focal length measured in pixels.\n``cx_px``/``cy_px`` is the pixel where the optical axis (lens centre) lands.\nPixel (0, 0) is the centre of the top-left pixel; u goes right, v goes down.",
+      "properties": {
+        "width_px": {
+          "description": "Image width in pixels",
+          "exclusiveMinimum": 0,
+          "title": "Width Px",
+          "type": "integer"
+        },
+        "height_px": {
+          "description": "Image height in pixels",
+          "exclusiveMinimum": 0,
+          "title": "Height Px",
+          "type": "integer"
+        },
+        "fx_px": {
+          "description": "Focal length along x, in pixels",
+          "exclusiveMinimum": 0,
+          "title": "Fx Px",
+          "type": "number"
+        },
+        "fy_px": {
+          "description": "Focal length along y, in pixels",
+          "exclusiveMinimum": 0,
+          "title": "Fy Px",
+          "type": "number"
+        },
+        "cx_px": {
+          "description": "Principal point x, in pixels",
+          "title": "Cx Px",
+          "type": "number"
+        },
+        "cy_px": {
+          "description": "Principal point y, in pixels",
+          "title": "Cy Px",
+          "type": "number"
+        }
+      },
+      "required": [
+        "width_px",
+        "height_px",
+        "fx_px",
+        "fy_px",
+        "cx_px",
+        "cy_px"
+      ],
+      "title": "CameraIntrinsics",
+      "type": "object"
+    },
+    "CameraMount": {
+      "additionalProperties": false,
+      "description": "How the camera is attached to the drone.",
+      "properties": {
+        "tilt_down_deg": {
+          "default": 90.0,
+          "description": "0 = looking forward at the horizon, 90 = straight down (nadir)",
+          "maximum": 90.0,
+          "minimum": 0.0,
+          "title": "Tilt Down Deg",
+          "type": "number"
+        },
+        "stabilised": {
+          "default": true,
+          "description": "True = a gimbal cancels the drone's roll and pitch, so only yaw turns the camera. False = the camera is bolted to the airframe and tilts with it.",
+          "title": "Stabilised",
+          "type": "boolean"
+        }
+      },
+      "title": "CameraMount",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One camera frame with the drone's position and attitude at that instant.\n\nMade onboard by the camera driver (or the simulator). It stays on the drone:\nfull frames are too big for the radio link, so only ``Candidate`` crops are sent.",
+  "properties": {
+    "schema_version": {
+      "default": "1.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "frame_id": {
+      "description": "Unique name for this frame",
+      "minLength": 1,
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "timestamp_utc": {
+      "description": "When the shutter fired (UTC)",
+      "format": "date-time",
+      "title": "Timestamp Utc",
+      "type": "string"
+    },
+    "image_jpeg": {
+      "description": "The full image, JPEG-compressed",
+      "format": "base64url",
+      "title": "Image Jpeg",
+      "type": "string"
+    },
+    "lat_deg": {
+      "description": "WGS-84 latitude, degrees",
+      "maximum": 90.0,
+      "minimum": -90.0,
+      "title": "Lat Deg",
+      "type": "number"
+    },
+    "lon_deg": {
+      "description": "WGS-84 longitude, degrees",
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "Lon Deg",
+      "type": "number"
+    },
+    "alt_m": {
+      "description": "Height above the sea surface, metres",
+      "exclusiveMinimum": 0,
+      "title": "Alt M",
+      "type": "number"
+    },
+    "roll_deg": {
+      "maximum": 180,
+      "minimum": -180,
+      "title": "Roll Deg",
+      "type": "number"
+    },
+    "pitch_deg": {
+      "maximum": 90,
+      "minimum": -90,
+      "title": "Pitch Deg",
+      "type": "number"
+    },
+    "yaw_deg": {
+      "description": "Heading: 0 = north, 90 = east",
+      "exclusiveMaximum": 360,
+      "minimum": 0,
+      "title": "Yaw Deg",
+      "type": "number"
+    },
+    "vel_north_mps": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Ground speed northwards, m/s",
+      "title": "Vel North Mps"
+    },
+    "vel_east_mps": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Ground speed eastwards, m/s",
+      "title": "Vel East Mps"
+    },
+    "camera": {
+      "$ref": "#/$defs/CameraIntrinsics"
+    },
+    "mount": {
+      "$ref": "#/$defs/CameraMount"
+    }
+  },
+  "required": [
+    "frame_id",
+    "timestamp_utc",
+    "image_jpeg",
+    "lat_deg",
+    "lon_deg",
+    "alt_m",
+    "roll_deg",
+    "pitch_deg",
+    "yaw_deg",
+    "camera"
+  ],
+  "title": "FramePacket",
+  "type": "object"
+}

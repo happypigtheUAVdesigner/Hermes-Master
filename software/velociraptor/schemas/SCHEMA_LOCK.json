@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.1",
+  "sha256": {
+    "FramePacket.schema.json": "33fb35659efb7f69da86f58700510c5fa9b29e99974abe4b6bad110e0a0949a6",
+    "Candidate.schema.json": "352105915aa2efc20936a9c87ed3f8cfbffab445f743b068db4c45ed56ee8edc",
+    "Verdict.schema.json": "46e8e7e021fb2fdfdce7949fd0201e235a9b86a81ea3fc027a0b243eaae0c041",
+    "ProbabilityGrid.schema.json": "307d66006cfc478672e04d7bd6eeb12d1e3e543655486fc2c7dfe97abf089334",
+    "SearchTask.schema.json": "61667b11424e3a43ae0ab78c1b226a91088dcc1048cdc3ff4ff9fb6a04c030ba",
+    "DroneStatus.schema.json": "bb2b68ccb451471bff724d647775b40ad2145a775a25eef36d94563f7ab59711",
+    "OperatorDecision.schema.json": "83976aafde4441063128b064fe21430910fd3942353bf6f25061d823a46c3aa1"
+  }
+}
